@@ -6,9 +6,52 @@
   <title>13주차 실습 2</title>
   <style>
     body { font-family: system-ui, sans-serif; line-height: 1.7; padding: 16px; }
-    .note { padding: 10px 12px; border-left: 4px solid #102A56; background: #eef2fb; }
-    .sandbox { margin: 16px 0; padding: 12px 16px; border: 1px dashed #9aa6b8; border-radius: 8px; }
-    .sandbox h2 { font-size: 0.9rem; color: #55607a; margin: 0 0 8px; }
+    .note { padding: 10px 12px; border-left: 4px solid #5b2c82; background: #f6f3fa; }
+    .sandbox { margin: 16px 0; padding: 16px; border: 1px dashed #9aa6b8; border-radius: 8px; }
+    .sandbox h2 { font-size: 0.9rem; color: #55607a; margin: 0 0 12px; }
+
+    #myForm {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    #myForm input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid #5b2c82;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    #btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #5b2c82;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #btn:hover {
+      background: #4faee3;
+    }
+    .error-msg {
+      color: #d93025;
+      font-size: 0.85rem;
+      min-height: 1.2em;
+      margin: 0 0 12px;
+    }
+    #list li {
+      padding: 6px 10px;
+      margin-bottom: 6px;
+      background: #f6f3fa;
+      border-left: 4px solid #4faee3;
+      border-radius: 4px;
+      list-style: none;
+    }
+    #list {
+      padding: 0;
+    }
   </style>
 </head>
 <body>
@@ -18,11 +61,12 @@
   </p>
 
   <div class="sandbox">
-    <h2>연습용 화면 — 아래 코드가 손댈 요소들입니다. 마음대로 고쳐 보세요.</h2>
-    <h1 id="title">제목 h1</h1>
-    <p id="name">이름</p>
-    <p id="price">12000</p>
-    <div class="box">div.box</div>
+    <h2>목록 추가 실습 — 글자를 입력하고 추가 버튼을 누르거나 Enter를 쳐보세요.</h2>
+    <form id="myForm">
+      <input type="text" name="name" id="itemInput" placeholder="추가할 항목 입력">
+      <button type="submit" id="btn">추가</button>
+    </form>
+    <p id="errorMsg" class="error-msg"></p>
 
     <ul id="list" class="list">
       <li>목록 1</li>
@@ -30,22 +74,51 @@
       <li>목록 3</li>
     </ul>
 
-    <form id="myForm">
-      <input type="text" name="name" placeholder="이름">
-      <label><input type="checkbox" id="agree"> 동의합니다</label>
-      <button type="button" id="btn">버튼</button>
-    </form>
+    <h1 id="title">제목 h1</h1>
+    <p id="name">이름</p>
+    <p id="price">12000</p>
+    <div class="box">div.box</div>
   </div>
 
   <script>
     /*
     실습 2 · 응용
-
-    문제: 입력칸과 버튼을 만들고, 입력한 글자를 목록에 추가하는 기능을 만드세요. 빈 값은 추가되지 않아야 하고, 추가한 뒤 입력칸은 비워야 합니다.
-    힌트: form의 submit에 preventDefault를 걸고, trim()으로 공백만 입력한 경우도 걸러 냅니다. 사용자 입력이니 textContent로 넣으세요.
     꼭 들어가야 하는 것: preventDefault  .value  trim()  createElement  textContent  push
     */
-    // 여기에 JavaScript를 작성하세요
+    const items = ['목록 1', '목록 2', '목록 3'];
+
+    const form = document.querySelector('#myForm');
+    const input = document.querySelector('#itemInput');
+    const list = document.querySelector('#list');
+    const errorMsg = document.querySelector('#errorMsg');
+
+    function renderList() {
+      list.innerHTML = '';
+      items.forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        list.append(li);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+
+      if (!text) {
+        errorMsg.textContent = '빈 값이나 공백은 추가할 수 없습니다.';
+        input.focus();
+        return;
+      }
+
+      errorMsg.textContent = '';
+      items.push(text);
+      renderList();
+      input.value = '';
+      input.focus();
+    });
+
+    renderList();
   </script>
 </body>
 </html>
